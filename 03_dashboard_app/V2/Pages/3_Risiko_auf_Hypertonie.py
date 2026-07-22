@@ -43,7 +43,7 @@ st.set_page_config(
 
 #################################
 #Daten werden geladen
-#@st.cache_data
+#@st.cache_dataxx
 #def load_data():
 #    data_path = BASE_DIR / "02_ml_analysis" / "notebooks" / "nhanes_cleand.csv"
 #    return  pd.read_csv(data_path
