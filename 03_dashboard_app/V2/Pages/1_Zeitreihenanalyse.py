@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import altair as alt
 import re
+import datetime
 
 from function import *
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -509,9 +510,17 @@ if not pick_country:
             chart_stirb = create_chart2(df_merge_stirb, selected_country, x_axis = "Jahr", y_axis = "Sterberate pro 100.000 Einwohner", serie ="Länder", show_legend= True)
             with tab6:
                 st.altair_chart(chart_stirb, theme=chart_theme, use_container_width=True)
-                st.caption("In den Jahren zwischen 1990 - 2000 gibt es keine Daten")
-                st.caption("Für die WHO-Pillen gibt es keine Daten für die Sterberate")
+                
+                if selected_date_range_c[0] < datetime.datetime(2000, 1, 1):
+                    st.warning("In den Jahren zwischen 1990 - 2000 gibt es keine Daten")
+                else:
+                    st.caption("In den Jahren zwischen 1990 - 2000 gibt es keine Daten")
 
+
+                if bool(re.search(r"WHO", country, re.IGNORECASE)):
+                    st.warning("Für die WHO-Pillen gibt es keine Daten für die Sterberate")
+                else:
+                    st.caption("Für die WHO-Pillen gibt es keine Daten für die Sterberate")
                 if st.toggle("Dataframe Sterberate anzeigen"):
                     if df_merge_stirb is None:
                         st.error("Für die WHO-Pillen gibt es keine Daten für die Sterberate")
