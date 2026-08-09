@@ -67,9 +67,10 @@ st.write(
     "mehr als 140 mmHg oder ein diastolischer Blutdruck von mehr als 90 mmHg als Hypertonie. Nicht in dieser Definition"
     "eingeschlossen sind vorübergehende Blutdruckerhöhungen durch Erkrankung, Medikamente, Schwangerschaft oder bei körperlicher"
     "Anstrengung."
-    "\n Quelle : https://www.stiftung-gesundheitswissen.de/hypertonie/allgemeines"
 )
-
+st.write(
+    "\n Quelle : https://www.stiftung-gesundheitswissen.de/hypertonie/allgemeines"
+    )
 st.header("Wie wird der Blutdruck gemessen?")
 st.write("Der Blutdruck wird in Millimeter Quecksilbersäule, kurz mmHg, gemessen. Dabei sind zwei Werte interessant: der obere oder systolische Wert und der untere, der diastolische Wert.")
 

@@ -439,8 +439,11 @@ column_order = [
         "kidney_disease",
         "activity_level"
     ]
+
+check_submitted = False
 df_person = df_person[column_order]
 if submitted:
+    st.session_state.check_submitted = True
     st.session_state.df_person = df_person.copy()
 
 
@@ -485,3 +488,9 @@ if "prediction" in st.session_state:
 
 if st.toggle("Dataframe (Eingabe ins ML)"):
     st.dataframe(df_person)
+
+if st.toggle("Dataframe (Eingereichte Daten fürs ML)"):
+    if check_submitted or st.session_state.check_submitted:
+        st.dataframe(st.session_state.df_person)
+    else:
+        st.warning("🚨 Für das Machine-Learning-Modell wurden noch keine Daten eingereicht!")
